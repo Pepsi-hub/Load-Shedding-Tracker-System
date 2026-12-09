@@ -6,6 +6,8 @@ A React and TypeScript prototype for exploring load shedding schedules and outag
 
 ## Try the prototype
 
+[Open the live demo](https://pepsi-hub.github.io/Load-Shedding-Tracker-System/).
+
 - **Dashboard.** Review example outage statuses, the next scheduled outage and a sample activity feed.
 - **Schedule.** Browse example schedules by month and see upcoming outages.
 - **Areas.** Add, edit or remove example areas during your session.
