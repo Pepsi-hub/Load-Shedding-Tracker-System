@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, MapPin, Edit, Trash2, Power, Clock } from 'lucide-react';
-import { useLoadShedding } from '../context/LoadSheddingContext';
+import { type LoadSheddingArea, useLoadShedding } from '../context/LoadSheddingContext';
 
 function AreaManagement() {
     const { areas, schedules, addArea, updateArea, deleteArea } = useLoadShedding();
@@ -42,13 +42,14 @@ function AreaManagement() {
         setShowAddForm(false);
     };
 
-    const handleEdit = (area: any) => {
+    const handleEdit = (area: LoadSheddingArea) => {
+        const nextScheduled = area.nextScheduled;
+        const localTime = nextScheduled && new Date(nextScheduled.getTime() - nextScheduled.getTimezoneOffset() * 60_000);
         setFormData({
             name: area.name,
             stage: area.stage,
             isActive: area.isActive,
-            nextScheduled: area.nextScheduled ?
-                new Date(area.nextScheduled).toISOString().slice(0, 16) : '',
+            nextScheduled: localTime?.toISOString().slice(0, 16) ?? '',
             duration: area.duration
         });
         setEditingArea(area.id);
@@ -104,11 +105,12 @@ function AreaManagement() {
                     </h3>
                     <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                            <label htmlFor="area-name" className="block text-sm font-medium text-gray-700 mb-2">
                                 Area Name
                             </label>
                             <input
                                 type="text"
+                                id="area-name"
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -116,10 +118,11 @@ function AreaManagement() {
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                            <label htmlFor="area-stage" className="block text-sm font-medium text-gray-700 mb-2">
                                 Current Stage
                             </label>
                             <select
+                                id="area-stage"
                                 value={formData.stage}
                                 onChange={(e) => setFormData({ ...formData, stage: Number(e.target.value) })}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -130,22 +133,24 @@ function AreaManagement() {
                             </select>
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                            <label htmlFor="area-next-outage" className="block text-sm font-medium text-gray-700 mb-2">
                                 Next Scheduled Outage
                             </label>
                             <input
                                 type="datetime-local"
+                                id="area-next-outage"
                                 value={formData.nextScheduled}
                                 onChange={(e) => setFormData({ ...formData, nextScheduled: e.target.value })}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                            <label htmlFor="area-duration" className="block text-sm font-medium text-gray-700 mb-2">
                                 Duration (hours)
                             </label>
                             <input
                                 type="number"
+                                id="area-duration"
                                 value={formData.duration}
                                 onChange={(e) => setFormData({ ...formData, duration: Number(e.target.value) })}
                                 min="0.5"
@@ -206,12 +211,14 @@ function AreaManagement() {
                                 <div className="flex space-x-1">
                                     <button
                                         onClick={() => handleEdit(area)}
+                                        aria-label={`Edit ${area.name}`}
                                         className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
                                     >
                                         <Edit className="w-4 h-4" />
                                     </button>
                                     <button
                                         onClick={() => deleteArea(area.id)}
+                                        aria-label={`Remove ${area.name}`}
                                         className="p-2 text-gray-400 hover:text-red-600 transition-colors"
                                     >
                                         <Trash2 className="w-4 h-4" />
@@ -245,18 +252,6 @@ function AreaManagement() {
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-gray-200">
-                                <div className="flex space-x-2">
-                                    <button className="flex-1 flex items-center justify-center space-x-2 text-sm bg-blue-50 text-blue-700 py-2 rounded-lg hover:bg-blue-100 transition-colors">
-                                        <Clock className="w-4 h-4" />
-                                        <span>View Schedule</span>
-                                    </button>
-                                    <button className="flex-1 flex items-center justify-center space-x-2 text-sm bg-gray-50 text-gray-700 py-2 rounded-lg hover:bg-gray-100 transition-colors">
-                                        <Power className="w-4 h-4" />
-                                        <span>Quick Action</span>
-                                    </button>
-                                </div>
-                            </div>
                         </div>
                     );
                 })}

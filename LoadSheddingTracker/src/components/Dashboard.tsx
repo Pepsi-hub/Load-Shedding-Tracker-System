@@ -1,4 +1,3 @@
-import React from 'react';
 import { Power, Clock, MapPin, AlertTriangle } from 'lucide-react';
 import { useLoadShedding } from '../context/LoadSheddingContext';
 import StatusCard from './StatusCard';
@@ -37,7 +36,7 @@ function Dashboard() {
                     subtitle={`${totalAreas - activeOutages} areas with power`}
                 />
                 <StatusCard
-                    title="Scheduled Today"
+                    title="Scheduled Outages"
                     value={scheduledOutages}
                     icon={Clock}
                     color="yellow"
@@ -51,11 +50,11 @@ function Dashboard() {
                     subtitle="Monitored locations"
                 />
                 <StatusCard
-                    title="System Status"
-                    value="Online"
+                    title="Data Source"
+                    value="Simulated"
                     icon={AlertTriangle}
                     color="green"
-                    subtitle="All systems operational"
+                    subtitle="Example schedules"
                 />
             </div>
 
@@ -121,32 +120,6 @@ function Dashboard() {
                 </div>
             </div>
 
-            {/* Quick Actions */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <button className="p-4 text-left border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
-                        <MapPin className="w-6 h-6 text-blue-600 mb-2" />
-                        <p className="font-medium text-gray-900">Add New Area</p>
-                        <p className="text-sm text-gray-500">Monitor additional location</p>
-                    </button>
-                    <button className="p-4 text-left border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
-                        <Clock className="w-6 h-6 text-blue-600 mb-2" />
-                        <p className="font-medium text-gray-900">Schedule Outage</p>
-                        <p className="text-sm text-gray-500">Plan maintenance window</p>
-                    </button>
-                    <button className="p-4 text-left border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
-                        <AlertTriangle className="w-6 h-6 text-blue-600 mb-2" />
-                        <p className="font-medium text-gray-900">Report Outage</p>
-                        <p className="text-sm text-gray-500">Log unscheduled outage</p>
-                    </button>
-                    <button className="p-4 text-left border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
-                        <Power className="w-6 h-6 text-blue-600 mb-2" />
-                        <p className="font-medium text-gray-900">System Settings</p>
-                        <p className="text-sm text-gray-500">Configure monitoring</p>
-                    </button>
-                </div>
-            </div>
         </div>
     );
 }

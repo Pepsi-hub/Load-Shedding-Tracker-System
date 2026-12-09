@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Calendar as CalendarIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLoadShedding } from '../context/LoadSheddingContext';
 
 function ScheduleCalendar() {
-    const { areas, schedules, addSchedule } = useLoadShedding();
+    const { areas, schedules } = useLoadShedding();
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [showAddForm, setShowAddForm] = useState(false);
 
     const getDaysInMonth = (date: Date) => {
         return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
@@ -16,13 +15,8 @@ function ScheduleCalendar() {
     };
 
     const navigateMonth = (direction: 'prev' | 'next') => {
-        const newDate = new Date(currentDate);
-        if (direction === 'prev') {
-            newDate.setMonth(currentDate.getMonth() - 1);
-        } else {
-            newDate.setMonth(currentDate.getMonth() + 1);
-        }
-        setCurrentDate(newDate);
+        const offset = direction === 'prev' ? -1 : 1;
+        setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + offset, 1));
     };
 
     const getSchedulesForDate = (date: Date) => {
@@ -65,11 +59,12 @@ function ScheduleCalendar() {
         <div className="space-y-6">
             {/* Header */}
             <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
+                <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-2xl font-bold text-gray-900">Schedule Calendar</h2>
                     <div className="flex items-center space-x-2">
                         <button
                             onClick={() => navigateMonth('prev')}
+                            aria-label="Previous month"
                             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                         >
                             <ChevronLeft className="w-5 h-5" />
@@ -79,19 +74,13 @@ function ScheduleCalendar() {
                         </span>
                         <button
                             onClick={() => navigateMonth('next')}
+                            aria-label="Next month"
                             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>
                 </div>
-                <button
-                    onClick={() => setShowAddForm(true)}
-                    className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                    <Plus className="w-4 h-4" />
-                    <span>Add Schedule</span>
-                </button>
             </div>
 
             {/* Legend */}

@@ -1,38 +1,26 @@
-﻿# Load-Shedding-Tracker-System
-# 🔌 Load Shedding Alerts (Prototype)
+# Load Shedding Tracker
 
-A **React + Vite prototype** for a **Load Shedding Community Tracker System** in South Africa.  
-The system helps students, households, and communities **track Eskom + municipal schedules**,  
-report outages, and analyze electricity downtime patterns.
+A React and TypeScript prototype for exploring load shedding schedules and outage trends in South Africa. It ships with simulated schedules and example areas, so the dashboard works without accounts, API keys or an external service.
 
----
+![Dashboard showing simulated outage schedules and sample activity](docs/dashboard.png)
 
-## 🚀 Features
-- 📅 **Load Shedding Schedules** – Displays current stage and upcoming cuts.
-- 📢 **Custom Notifications** – Alerts before outages (configurable).
-- 🧑‍🤝‍🧑 **Community Reporting** – Users can report power failures with GPS location.
-- 📊 **Analytics Dashboard** – Weekly/monthly reports on outages per area.
-- 🌍 **Multi-language Support** – English, Zulu, Afrikaans, Sesotho.
-- 🔒 **Authentication Ready** – Planned integration with Firebase Auth.
+## Try the prototype
 
----
+- **Dashboard.** Review example outage statuses, the next scheduled outage and a sample activity feed.
+- **Schedule.** Browse example schedules by month and see upcoming outages.
+- **Areas.** Add, edit or remove example areas during your session.
+- **Analytics.** Compare outage counts and scheduled duration across sample areas and date ranges.
 
-## 🛠️ Tech Stack
-- **Frontend:** React (Vite) + TailwindCSS (UI)
-- **Charts & Analytics:** Recharts
-- **Icons:** Lucide React
-- **State Management:** React hooks
-- **Backend (Planned):** Firebase / Node.js API
+Refresh the page to reset the sample data. This prototype has no live Eskom or municipal feed, notifications, GPS reporting or authentication. Use your municipality's official sources for outage information.
 
----
+## Run locally
 
-## 📂 Project Structure
-LoadSheddingTrackerPrototype/
-├── public/ # Static assets
-├── src/
-│ ├── components/ # UI Components
-│ ├── App.jsx # Root app
-│ ├── main.jsx # Entry point
-├── package.json # Dependencies & scripts
-├── vite.config.js # Vite config
-└── README.md # Project documentation
+Use Node.js 22.12 or later.
+
+```sh
+cd LoadSheddingTracker
+npm ci
+npm run dev
+```
+
+Run `npm run lint` for the TypeScript and ESLint checks and `npm run build` for the production build.

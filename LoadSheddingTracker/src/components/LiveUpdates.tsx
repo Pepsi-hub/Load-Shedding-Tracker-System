@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Clock, Power, AlertCircle, CheckCircle } from 'lucide-react';
-import { useLoadShedding } from '../context/LoadSheddingContext';
 
 interface Update {
     id: string;
@@ -11,8 +10,7 @@ interface Update {
 }
 
 function LiveUpdates() {
-    const { areas, schedules } = useLoadShedding();
-    const [updates, setUpdates] = useState<Update[]>([
+    const [updates] = useState<Update[]>(() => [
         {
             id: '1',
             timestamp: new Date(Date.now() - 5 * 60 * 1000),
@@ -87,11 +85,7 @@ function LiveUpdates() {
     return (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Live Updates</h3>
-                <div className="flex items-center space-x-2 text-sm text-green-600">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span>Live</span>
-                </div>
+                <h3 className="text-lg font-semibold text-gray-900">Sample activity</h3>
             </div>
 
             <div className="space-y-4">
@@ -124,11 +118,6 @@ function LiveUpdates() {
                 ))}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-gray-200">
-                <button className="w-full text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                    View All Updates
-                </button>
-            </div>
         </div>
     );
 }

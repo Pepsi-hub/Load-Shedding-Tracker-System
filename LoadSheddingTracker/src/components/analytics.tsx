@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TrendingUp, BarChart3, Clock, Power, Download, Calendar } from 'lucide-react';
+import { TrendingUp, BarChart3, Clock, Power, Calendar } from 'lucide-react';
 import { useLoadShedding } from '../context/LoadSheddingContext';
 
 function Analytics() {
@@ -68,13 +68,14 @@ function Analytics() {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-2xl font-bold text-gray-900">Analytics & Reports</h2>
                     <p className="text-gray-600 mt-1">Load shedding insights and trends</p>
                 </div>
                 <div className="flex items-center space-x-4">
                     <select
+                        aria-label="Date range"
                         value={timeRange}
                         onChange={(e) => setTimeRange(e.target.value)}
                         className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -83,10 +84,6 @@ function Analytics() {
                         <option value="30d">Last 30 days</option>
                         <option value="90d">Last 90 days</option>
                     </select>
-                    <button className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-                        <Download className="w-4 h-4" />
-                        <span>Export</span>
-                    </button>
                 </div>
             </div>
 
@@ -250,7 +247,7 @@ function Analytics() {
                                     <div>
                                         <p className="font-medium text-gray-900">{area.name}</p>
                                         <p className="text-sm text-gray-600">
-                                            {areaOutages} outages • {totalDuration.toFixed(1)}h total
+                                            {areaOutages} outages â€¢ {totalDuration.toFixed(1)}h total
                                         </p>
                                     </div>
                                     <div className={`px-2 py-1 rounded-full text-xs font-medium ${area.isActive ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'
